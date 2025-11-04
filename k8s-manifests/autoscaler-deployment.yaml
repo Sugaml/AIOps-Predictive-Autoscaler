@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autoscaler-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: autoscaler-controller
+  template:
+    metadata:
+      labels:
+        app: autoscaler-controller
+    spec:
+      containers:
+      - name: autoscaler
+        image: your-dockerhub/autoscaler-controller:latest
+        imagePullPolicy: Always

@@ -1,0 +1,12 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: predictive-autoscaler
+spec:
+  predictor:
+    sklearn:
+      storageUri: "gs://your-bucket/model"
+      resources:
+        limits:
+          cpu: "500m"
+          memory: "512Mi"
